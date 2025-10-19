@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIT - Enhanced Navbar</title>
+  
+ <script src="./combined-ui.js"></script>
+ 
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- icon link  -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<!-- Jquery  link  -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- AOS CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+
+  <!-- AOS CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <!-- AOS JS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+
+  <meta name="description"
+    content="Rancy Innovative Tech (RIT) offers printing, photography, digital marketing, and computer training services in Ganta City, Liberia.">
+
+
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Fade-in navbar on load */
+    .navbar {
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.6s ease-in-out;
+    }
+
+    html {
+      scroll-padding-top: 80px;
+      /* match navbar height */
+    }
+
+    .navbar.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      color: #0d6efd !important;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .navbar-nav .nav-link {
+      color: #0d6efd !important;
+      transition: all 0.3s ease;
+      border-radius: 5px;
+      padding: 8px 12px;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link:focus,
+    .navbar-nav .nav-link:active {
+      color: #fff !important;
+      background-color: #fd7e14 !important;
+      transform: scale(1.05);
+    }
+
+    .nav-link.active {
+      font-weight: bold;
+      text-decoration: none !important;
+    }
+
+    .nav-button {
+      transition: all 0.3s ease;
+    }
+
+    .nav-button:hover,
+    .nav-button:active,
+    .nav-button:focus {
+      transform: scale(1.05);
+      background-color: #0d6efd;
+      color: #fff;
+    }
+
+    .hero-section {
+      height: 80vh;
+      background-image: url('./home.jpg');
+      background: #000 url('./home.jpg') no-repeat center center;
+      background-size: cover;
+
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      text-align: center;
+    }
+
+
+    .hero-section h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero-section h6 {
+      font-size: 1.1rem;
+      max-width: 900px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2rem;
+      }
+
+      .hero-section h6 {
+        font-size: 0.95rem;
+        padding: 0 15px;
+      }
+    }
+
+    .social-buttons {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      color: white;
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 1px solid white;
+      padding: 10px 12px;
+      font-size: 1.2rem;
+      border-radius: 50%;
+      transition: 0.3s ease-in-out;
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      background-color: orange;
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .object-fit-cover {
+      object-fit: cover;
+      height: 100%;
+      width: 100%;
+    }
+
+    .form-select-sm {
+      min-width: 130px;
+    }
+
+    .rit-highlight {
+      background-color: #f8f9fa;
+      border: 2px solid transparent;
+      transition: all 0.4s ease-in-out;
+      font-size: 1rem;
+      line-height: 1.7;
+      width: 100%;
+      margin: 0;
+      padding: 2rem 10%;
+    }
+
+    .rit-highlight:hover {
+      border-color: #0d6efd;
+      box-shadow: 0 8px 20px rgba(13, 110, 253, 0.15);
+      background-color: #ffffff;
+      color: #0d6efd;
+    }
+
+    .icon-box-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      /* center-align all items */
+      margin-top: 30px;
+    }
+
+    .icon-box {
+      width: 250px;
+      height: 320px;
+      background-color: #fff;
+      border-radius: 15px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: all 0.4s ease-in-out;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f0f0f0;
+    }
+
+    .icon-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      border-color: #0d6efd;
+    }
+
+    .icon-box .icon {
+      margin-bottom: 20px;
+      font-size: 40px;
+      color: #0d6efd;
+      background: rgba(13, 110, 253, 0.1);
+      padding: 20px;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+
+    .icon-box:hover .icon {
+      background: #0d6efd;
+      color: #fff;
+    }
+
+    .icon-box h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .icon-box h4 a {
+      color: #333;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .icon-box h4 a:hover {
+      color: #fd7e14;
+    }
+
+    .social-btn {
+      transition: transform 0.3s ease;
+    }
+
+    .social-btn:hover {
+      transform: scale(1.2);
+      color: #0d6efd !important;
+      /* Bootstrap primary blue */
+    }
+
+
+    .icon-box:hover {
+      transform: scale(1.03);
+      transition: 0.3s ease-in-out;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon-box:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-section {
+      background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    }
+
+    .social-btn {
+      transition: transform 0.3s ease;
+    }
+
+    .social-btn:hover {
+      transform: scale(1.2);
+    }
+
+
+
+    .icon-box {
+      transition: transform 0.3s ease;
+    }
+
+    .icon-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+
+
+    @media (max-width: 768px) {
+      .icon-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-light navbar-light sticky-top shadow-sm" data-aos="fade-down"
+    data-aos-duration="1000">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#" style="color:blue;" data-aos="fade-right">R.I.T</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown" data-aos="fade-left">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#ABOUT">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#SERVICES">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#002">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a href="#SERVICES" target="_blank">
+              <button type="button" class="btn btn-outline-primary ms-lg-3 mt-2 mt-lg-0 nav-button">
+                Get Started
+              </button>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav> <!-- Hero Section -->
+  <section class="hero-section d-flex flex-column align-items-center justify-content-center text-center py-5"
+    style="position: relative; height: 100vh; min-height: 600px; color: white; overflow: hidden;">
+
+    <!-- Background Image -->
+    <div style="
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('./rb.jpg') center center/cover no-repeat;
+    filter: brightness(0.5);
+    z-index: 0;
+  "></div>
+
+    <!-- Content on top -->
+    <div style="position: relative; z-index: 1; max-width: 800px; padding: 0 20px;">
+      <h1 class="display-5 fw-bold mb-3" data-aos="zoom-in">Welcome to Rancy Innovative Tech (RIT)</h1>
+      <h6 class="mb-4" data-aos="fade-up" data-aos-delay="200">
+        At our computer cafe, we provide a full range of services including professional studio shoots,
+        high-quality typing and printing, and custom wedding flyers and invitations. Alongside fast internet access
+        and comfortable workspaces, we offer expert computer training and reliable tech support to help you stay
+        connected, productive, and creative in a welcoming environment.
+      </h6>
+      <a class="btn btn-primary px-4 py-2" href="#ABOUT" role="button" data-aos="fade-up" data-aos-delay="300">Read
+        More</a>
+
+      <div class="social-buttons mt-4 d-flex gap-3 justify-content-center" data-aos="fade-up" data-aos-delay="400">
+        <a href="#" class="social-btn fs-4 text-white" target="_blank"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="social-btn fs-4 text-white" target="_blank"><i class="bi bi-whatsapp"></i></a>
+        <a href="#" class="social-btn fs-4 text-white" target="_blank"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="social-btn fs-4 text-white" target="_blank"><i class="bi bi-globe"></i></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- About section -->
+  <!-- About section start here -->
+  <section id="ABOUT">
+    <section id="about" class="about">
+      <div class="container aos-init aos-animate" data-aos="fade-up">
+        <div class="section-title">
+          <h2 class="mt-4" style="color:blue;">
+            <div style="display: flex; align-items: center;">
+              <svg height="2" width="40">
+                <line x1="0" y1="1" x2="40" y2="1" style="stroke:#0d6efd;stroke-width:2" />
+              </svg>
+              <span style="margin-left: 10px;">ABOUT US</span>
+            </div>
+          </h2>
+          <p style="font-size: 30px;">FOCUSED &amp; COMMITTED FOR <strong>HIGH PERFORMANCE</strong></p>
+        </div>
+
+        <div class="row content">
+          <div class="col-lg-6">
+            <p>
+              RANCY INNOVATIVE TECH (RIT) Printing is a dynamic and forward-thinking printing and design
+              business based in Ganta City, Nimba County, Liberia. Founded in April 2022 by Rancy Zain,
+              RIT Printing was established with the vision to provide high-quality, affordable, and
+              technologically advanced printing solutions to individuals, businesses, institutions, and
+              organizations across the region. With a commitment to excellence and innovation, RIT
+              Printing offers a wide range of services including:
+            </p>
+          </div>
+          <div class="col-lg-6 pt-4 pt-lg-0">
+            <p>
+              RIT Printing has grown into a trusted name, known for reliability, creativity, and a
+              customer-focused approach. Located in Ganta City, the company blends modern printing
+              technology with design expertise to deliver quality results. From business cards and
+              brochures to banners and flyers, RIT Printing ensures every project meets high standards.
+              The team helps clients bring ideas to life with fast turnaround, competitive pricing, and
+              excellent service.
+            </p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 p-0 mt-0">
+            <img src="./IMG-20250609-WA0002.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="About Image">
+          </div>
+
+          <div class="col-md-6 mt-0 p-4 bg-light">
+            <h4 class="text-center text-primary mb-4" style="font-family: initial;">Why Choose RIT?</h4>
+            <div class="accordion" id="ritServices">
+
+              <!-- Service Items -->
+              <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingOne">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                    <i class="bi bi-check-circle-fill text-warning me-2"></i> Digital and Offset
+                    Printing
+                  </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#ritServices">
+                  <div class="accordion-body">
+                    Our digital and offset printing ensures vibrant results on any material. Whether
+                    you need short-run digital prints or high-volume offset jobs, we guarantee
+                    precision and fast delivery.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingTwo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                    <i class="bi bi-check-circle-fill text-warning me-2"></i> Graphic Design and
+                    Branding
+                  </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#ritServices">
+                  <div class="accordion-body">
+                    RIT specializes in creative branding and graphic design. We help you stand out
+                    with professional logos, posters, banners, and more that reflect your unique
+                    identity and message clearly.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingThree">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                    <i class="bi bi-check-circle-fill text-warning me-2"></i> Business Cards,
+                    Flyers, Brochures, and Posters
+                  </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#ritServices">
+                  <div class="accordion-body">
+                    We create premium-quality business cards, flyers, brochures, and posters
+                    tailored to your needs. Our products are eye-catching, professional, and ideal
+                    for both marketing and informational purposes.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingFour">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                    <i class="bi bi-check-circle-fill text-warning me-2"></i> Customized T-shirts,
+                    Banners, and Stickers
+                  </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#ritServices">
+                  <div class="accordion-body">
+                    Make your message wearable or stickable! We offer customized T-shirts, banners,
+                    and stickers printed with high-quality ink and materials, perfect for events,
+                    promotions, or personal gifts.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingFive">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                    <i class="bi bi-check-circle-fill text-warning me-2"></i> Document Copying,
+                    Scanning, and Laminating
+                  </button>
+                </h2>
+                <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#ritServices">
+                  <div class="accordion-body">
+                    RIT offers efficient document services including high-resolution copying,
+                    professional scanning, and protective laminating. Our reliable machines ensure
+                    sharp output and preservation of important papers.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingCV">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseCV" aria-expanded="false" aria-controls="collapseCV">
+                    <i class="bi bi-check-circle-fill text-warning me-2"></i> CV Making
+                  </button>
+                </h2>
+                <div id="collapseCV" class="accordion-collapse collapse" data-bs-parent="#ritServices">
+                  <div class="accordion-body">
+                    We help you craft a professional, modern, and well-structured CV that highlights
+                    your strengths and qualifications, giving you a better edge in job applications
+                    or scholarship submissions.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingID">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseID" aria-expanded="false" aria-controls="collapseID">
+                    <i class="bi bi-check-circle-fill text-warning me-2"></i> School ID Design &
+                    Printing
+                  </button>
+                </h2>
+                <div id="collapseID" class="accordion-collapse collapse" data-bs-parent="#ritServices">
+                  <div class="accordion-body">
+                    From student photos to custom institution branding, we provide clean, durable,
+                    and secure school ID cards tailored to meet the administrative and
+                    identification needs of any institution.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingDocs">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseDocs" aria-expanded="false" aria-controls="collapseDocs">
+                    <i class="bi bi-check-circle-fill text-warning me-2"></i> Documents Creation &
+                    Formatting
+                  </button>
+                </h2>
+                <div id="collapseDocs" class="accordion-collapse collapse" data-bs-parent="#ritServices">
+                  <div class="accordion-body">
+                    Need help writing or formatting official documents? We create well-organized
+                    reports, letters, certificates, and other business or academic documents,
+                    ensuring accuracy and professional presentation every time.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- FULL-WIDTH STATEMENT BOX -->
+        <div class="w-100 mt-5 p-0 m-0">
+          <div class="rit-highlight text-center rounded-0 shadow-sm">
+            <p class="mb-0">
+              RIT Printing stands out for its creative approach, quick turnaround time, and dedication to
+              customer
+              satisfaction.
+              Equipped with modern printing technology and a skilled team, RIT continues to grow as a
+              trusted name in
+              the printing
+              industry within Nimba County and beyond. The company’s mission is to empower local
+              businesses and
+              individuals by delivering
+              professional, innovative, and reliable printing solutions that meet the demands of today’s
+              competitive
+              market.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bootstrap Bundle -->
+      </div>
+
+      <!-- Full-width highlight with no margin -->
+
+    </section>
+  </section>
+  <!-- About section ends -->
+  <!-- Accordion items go here (not shown here to save space) -->
+  </div>
+  </div>
+  </div>
+  </div>
+  </section>
+  <section id="SERVICES">
+    <div class="container px-0">
+      <div style="display: flex; align-items: center;" data-aos="fade-right">
+        <svg height="2" width="40">
+          <line x1="0" y1="1" x2="40" y2="1" style="stroke:#0d6efd;stroke-width:2" />
+        </svg>
+        <span style="margin-left: 10px; font-size: 40px; color: blue;">SERVICES</span>
+      </div>
+      <h2 data-aos="fade-left">TAKE A LOOK AT OUR SERVICES</h2>
+
+      <div class="row g-0 justify-content-center bg-light" data-aos="fade-up">
+
+        <!-- Card 1 -->
+        <div class="col-12 col-md-3 p-0 bg-light" data-aos="zoom-in" data-aos-delay="100">
+          <div class="icon-box text-center p-4 bg-light rounded-0" style="height: 320px;">
+            <div class="icon mb-1"><i class="bi bi-camera-fill fs-1 text-primary"></i></div>
+            <h5><a href="#photostudio" class="text-decoration-none text-dark">Photo Studio</a></h5>
+            <p style="font-family: initial; font-size:20px; font-weight: 900;">Professional studio photography...</p>
+            <a class="btn btn-primary" href="#PHOTO">Read More</a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-12 col-md-3 p-0" data-aos="zoom-in" data-aos-delay="200">
+          <div class="icon-box text-center p-4 bg-light rounded-0" style="height: 320px;">
+            <div class="icon mb-1"><i class="bi bi-printer-fill fs-1 text-success"></i></div>
+            <h5><a href="#printingservices" class="text-decoration-none text-dark">Printing Services</a></h5>
+            <p style="font-family: initial; font-weight: 900;">High-quality printing solutions...</p>
+            <a class="btn btn-primary" href="#PRINTING">Read More</a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-12 col-md-3 p-0" data-aos="zoom-in" data-aos-delay="300">
+          <div class="icon-box text-center p-4 bg-light rounded-0" style="height: 320px;">
+            <div class="icon mb-1"><i class="bi bi-laptop-fill fs-1 text-warning"></i></div>
+            <h5><a href="#computertraining" class="text-decoration-none text-dark">Computer Training</a></h5>
+            <p style="font-family: initial; font-weight: 900; font-size: 18px;">Hands-on training in computer...</p>
+            <a class="btn btn-primary" href="#000">Read More</a>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-12 col-md-3 p-0" data-aos="zoom-in" data-aos-delay="400">
+          <div class="icon-box text-center p-4 bg-light rounded-0" style="height: 320px;">
+            <div class="icon mb-1"><i class="bi bi-megaphone-fill fs-1 text-danger"></i></div>
+            <h5><a href="#digitalmarketing" class="text-decoration-none text-dark">Digital Marketing</a></h5>
+            <p style="font-family: initial; font-weight: 900; font-size: 18px;">Promote brands online effectively</p>
+            <a class="btn btn-primary" href="#">Read More</a>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- Training + Careers Combined Section -->
+    <section class="py-5" style="background-color: #f8f9fa;">
+      <div class="container">
+        <div class="row g-4 mb-5">
+          <!-- Computer Training -->
+          <div class="col-md-6" data-aos="fade-up">
+            <h4 class="text-primary">Computer Training-Aligned</h4>
+            <ul class="list-unstyled ps-3">
+              <li>• Windows Operating System</li>
+              <li>• Microsoft Word</li>
+              <li>• Microsoft Excel</li>
+              <li>• Microsoft PowerPoint</li>
+              <li>• Microsoft Office Essentials</li>
+              <li>• CorelDRAW (Optional Advanced Module)</li>
+            </ul>
+          </div>
+          <!-- Digital Marketing Training -->
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <h4 class="text-primary">Digital Marketing-Aligned</h4>
+            <ul class="list-unstyled ps-3">
+              <li>• Introduction to Digital Marketing</li>
+              <li>• Social Media Marketing</li>
+              <li>• Email Marketing</li>
+              <li>• Content Creation and Strategy</li>
+              <li>• SEO</li>
+              <li>• Google Ads and Analytics</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row align-items-stretch g-4">
+          <!-- Image with overlay text -->
+          <div
+            class="col-lg-6 col-md-12 position-relative d-flex justify-content-center align-items-center rounded overflow-hidden"
+            style="
+        background-image: url('./download.jpg');
+        background-size: cover;
+        background-position: center;
+        min-height: 350px;
+        animation: slideInLeft 1s ease-in-out;
+      ">
+            <div class="text-center text-white p-4" style="background-color: rgba(0,0,0,0.5); border-radius: 10px;">
+              <h2 style="font-family: 'Bebas Neue', cursive; animation: glow 2s infinite alternate;">
+                Elevate Creativity. Brew Innovation.
+              </h2>
+              <p style="font-size: 1.1em; font-family: 'Open Sans', sans-serif;">
+                Discover your next career at RIT where ideas come to life.
+              </p>
+            </div>
+          </div>
+
+          <!-- Careers Info -->
+          <div class="col-lg-6 col-md-12 bg-light p-4 rounded shadow" style="animation: slideInRight 1s ease-in-out;">
+            <h1 class="text-center text-primary" style="font-family: 'Poppins', sans-serif; font-size: 2em;">
+              🚀 Join the Creative Revolution at RIT!
+            </h1>
+            <p class="mt-3" style="font-size: 1em; line-height: 1.6; color: #333;">
+              Whether you're a designer, photographer, tech wizard, or storyteller—RIT Café invites you to shape
+              experiences in a space where coffee and creativity meet.
+            </p>
+            <ul class="mt-3 ps-3" style="color: #444;">
+              <li>🎨 Graphic Designers</li>
+              <li>📸 Studio Photographers</li>
+              <li>🖨️ Print Technicians</li>
+              <li>👥 Customer Experience Team</li>
+            </ul>
+            <div class="text-center mt-4">
+              <button class="btn btn-primary rounded-pill px-4 py-2" style="transition: background 0.3s ease;"
+                onmouseover="this.style.backgroundColor='#0056b3'" onmouseout="this.style.backgroundColor='#007bff'">
+                <a href="#contact" style="color: white; text-decoration: nonee;">Send Your Requents
+                </a> </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animation Styles -->
+    <style>
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px #fff;
+        }
+
+        to {
+          text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff;
+        }
+      }
+    </style>
+
+    <!-- Responsive & Animation Libraries -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+
+    <!-- Responsive Meta + Bootstrap CDN -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- last section ends here  -->
+
+    <!-- contact section start here -->
+
+    <section id="002"></section>
+    <section id="contact" class="contact"
+      style="font-family: 'Poppins', sans-serif; background: #f8f9fa; padding: 80px 0;">
+      <div class="container aos-init aos-animate" data-aos="fade-up">
+
+        <div class="section-title text-center mb-5">
+          <h2 style="font-size: 2.8em; font-weight: 700; color: #007bff;">Contact</h2>
+          <p style="font-size: 1.2em; color: #555;">We'd Love to Hear From You</p>
+        </div>
+
+        <div class="row g-5">
+          <!-- Contact Info Section -->
+          <div class="col-lg-6">
+            <div class="row">
+              <div class="col-md-12 mb-4">
+                <div
+                  class="info-box d-flex align-items-start shadow-sm rounded p-4 bg-white animate__animated animate__fadeInLeft">
+                  <i class="bx bx-map" style="font-size: 2em; color: #007bff; margin-right: 15px;"></i>
+                  <div>
+                    <h3 style="margin-bottom: 5px;">Our Address</h3>
+                    <p>Nya Kormah quarter community, Ganta City Nimba County Republic of Liberia </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="info-box shadow-sm rounded p-4 bg-white mt-4 animate__animated animate__fadeInUp">
+                  <i class="bx bx-envelope" style="font-size: 2em; color: #007bff; margin-right: 10px;"></i>
+                  <h3>Email Us</h3>
+                  <p>ardeliusnet@gmail.com</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="info-box shadow-sm rounded p-4 bg-white mt-4 animate__animated animate__fadeInUp">
+                  <i class="bx bx-phone-call" style="font-size: 2em; color: #007bff; margin-right: 10px;"></i>
+                  <h3>Call Us</h3>
+                  <p>+231 (777) 845 1232</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Section -->
+          <div class="col-lg-6 animate__animated animate__fadeInRight">
+            <form action="https://api.web3forms.com/submit" method="POST" role="form"
+              class=";.php-email-form shadow rounded bg-white p-4">
+              <div class="row">
+
+                <input type="hidden" name="access_key" value="d89cf893-1175-4082-bd5c-4060b211875d">
+
+                <div class="col-md-6 form-group mb-3">
+                  <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                  <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
+                </div>
+              </div>
+              <div class="form-group mb-3">
+                <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>
+              </div>
+              <div class="form-group mb-4">
+                <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
+              </div>
+              <div class="my-3">
+                <div class="loading text-muted">Sending...</div>
+                <div class="error-message text-danger"></div>
+                <div class="sent-message text-success">Your message has been sent. Thank you!</div>
+              </div>
+
+
+              <div class="text-center">
+                <button type="submit" style="
+              background-color: #007bff;
+              color: white;
+              border: none;
+              padding: 10px 30px;
+              font-size: 1em;
+              border-radius: 30px;
+              transition: background 0.3s ease;
+            " onmouseover="this.style.backgroundColor='#0056b3'" onmouseout="this.style.backgroundColor='#007bff'">
+                  Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- contact form ends  -->
+    <!-- Animate.css for transitions -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+
+    <!-- contact section ends here  -->
+    <!-- AOS JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Navbar animation -->
+    <script>
+      document.querySelectorAll('.navbar-nav .nav-link, .nav-button').forEach(element => {
+        element.addEventListener('click', () => {
+          const navbarCollapse = document.querySelector('.navbar-collapse');
+          if (navbarCollapse.classList.contains('show')) {
+            bootstrap.Collapse.getInstance(navbarCollapse).hide();
+          }
+        });
+      });
+
+      window.addEventListener('load', () => {
+        document.querySelector('.navbar').classList.add('show');
+      });
+
+      window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 20) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+    </script>
+
+    <!-- FOOTER SECTION START  -->
+    <footer style="background-color: #1a1a1a; color: #ffffff; padding: 60px 0; font-family: 'Poppins', sans-serif;">
+      <div class="container" style="max-width: 1200px; margin: auto;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px;">
+
+          <!-- About Section -->
+          <div style="flex: 1; min-width: 250px;">
+            <h3 style="color: #00aaff;">RIT Internet Café</h3>
+            <p>Where creativity meets tech—offering typing, printing, photography, flyers, business cards, and more to
+              spark your ideas into reality.</p>
+            <p><strong>Hours:</strong><br>Mon–Sat: 9am–7pm<br>Sun: Closed</p>
+          </div>
+
+          <!-- Quick Links -->
+          <div style="flex: 1; min-width: 200px;">
+            <h4 style="margin-bottom: 10px;">Services</h4>
+            <ul style="list-style: none; padding: 0;">
+              <li><a href="#" style="color: #ccc; text-decoration: none;">🖨️ Type & Print Documents</a></li>
+              <li><a href="#" style="color: #ccc; text-decoration: none;">📸 Studio & Photo Shoots</a></li>
+              <li><a href="#" style="color: #ccc; text-decoration: none;">🎨 Flyer & Card Design</a></li>
+              <li><a href="#" style="color: #ccc; text-decoration: none;">💳 Business Cards</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div style="flex: 1; min-width: 200px;">
+            <h4 style="margin-bottom: 10px;">Stay Connected</h4>
+            <p>📍 Nya Kormah Quarter, Ganta City</p>
+            <p>📞 +231 (777) 845 1232</p>
+            <p>✉️ innovative@gmail.com</p>
+
+            <!-- Social Icons -->
+            <div style="margin-top: 10px;">
+              <a href="#" style="color: #00aaff; margin-right: 12px;">Facebook</a>
+              <a href="#" style="color: #00aaff; margin-right: 12px;">Instagram</a>
+              <a href="#" style="color: #00aaff;">Twitter</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div style="text-align: center; margin-top: 40px; font-size: 0.85em; color: #aaa;">
+          &copy; 2025 RIT Internet Café. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+
+    <!-- FOOTER SECTIONS ENDS  -->
+</body>
+
+</html>
+
+<!-- loading script  -->
+ 
